@@ -25,7 +25,6 @@
       --color-text-secondary: #525252;
       --color-text-tertiary: #737373;
       --color-accent: #2563EB;
-      --color-accent-hover: #1D4ED8;
       --color-border: #E5E5E5;
       --color-border-light: #F0F0F0;
       --color-ok: #16A34A;
@@ -42,7 +41,6 @@
       --color-text-secondary: #A3A3A3;
       --color-text-tertiary: #737373;
       --color-accent: #60A5FA;
-      --color-accent-hover: #93C5FD;
       --color-border: #262626;
       --color-border-light: #1A1A1A;
       --color-ok: #4ADE80;
@@ -136,7 +134,7 @@
       transition: border-color var(--transition);
     }
     .card:hover { border-color: var(--color-text-tertiary); }
-    a.row:hover ~ .card, .card:has(a.row:hover) { border-color: var(--color-accent); }
+    .card:has(a.row:hover) { border-color: var(--color-accent); }
 
     .row {
       display: flex; align-items: center; gap: .9rem;
@@ -175,7 +173,6 @@
       border: 1px solid var(--color-border);
       background: transparent; color: var(--color-text-secondary);
       font: inherit; font-size: .8rem; font-weight: 500;
-      font-variant-numeric: tabular-nums;
       padding: .45rem .7rem; border-radius: var(--radius);
       cursor: pointer; white-space: nowrap;
       transition: color var(--transition), border-color var(--transition);
@@ -237,10 +234,6 @@
       transition: opacity .2s ease, transform .2s ease; z-index: 50;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 480px) {
-      .copybtn { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
-    }
   </style>
 </head>
 <body>
@@ -411,7 +404,7 @@
         itBankLabel: 'Italian IBAN (backup)',
         itBankHint: "Only if the one above doesn't work",
         thanks: 'Thanks! 🙏',
-        copy: 'Copy', copied: 'Copied', copiedToast: 'Copied'
+        copy: 'Copy', copied: 'Copied'
       },
       it: {
         docTitle: 'Paga Luca',
@@ -428,7 +421,7 @@
         itBankLabel: 'IBAN italiano (riserva)',
         itBankHint: 'Solo se quello sopra non funziona',
         thanks: 'Grazie! 🙏',
-        copy: 'Copia', copied: 'Copiato', copiedToast: 'Copiato'
+        copy: 'Copia', copied: 'Copiato'
       }
     };
 
@@ -511,13 +504,12 @@
           try { document.execCommand('copy'); } catch (_) {}
           document.body.removeChild(ta);
         }
-        const original = btn.textContent;
         btn.classList.add('done');
         btn.textContent = '✓ ' + I18N[lang].copied;
-        showToast(I18N[lang].copiedToast);
+        showToast(I18N[lang].copied);
         setTimeout(function () {
           btn.classList.remove('done');
-          btn.textContent = original;
+          btn.textContent = I18N[lang].copy;
         }, 1400);
       });
     });
