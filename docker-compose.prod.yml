@@ -1,6 +1,9 @@
 services:
   lucacioria:
-    image: nginx:alpine
+    build:
+      context: .
+      pull: true
+    image: lucacioria-site:local
     container_name: lucacioria
     restart: unless-stopped
     volumes:
